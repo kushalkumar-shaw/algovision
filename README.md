@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AlgoVision 🚀
 
-## Getting Started
+AlgoVision is an interactive, fully client-side web application designed to help students, developers, and educators visualize complex algorithms and data structures in real-time. Built with modern web technologies, it provides an intuitive, step-by-step learning experience.
 
-First, run the development server:
+## ✨ Features
 
-```bash
+### 📊 Sorting Visualizer
+- **Algorithms:** Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, and Heap Sort.
+- **Features:** 
+  - Real-time step-by-step playback with speed control.
+  - Live code panel showing the exact line of execution.
+  - Dynamic time and space complexity badges.
+  - Live statistics tracking array comparisons and swaps.
+
+### 🗺️ Pathfinding Visualizer
+- **Algorithms:** Breadth-First Search (BFS), Depth-First Search (DFS), Dijkstra's Algorithm, and A* Search.
+- **Features:**
+  - Interactive grid to draw walls and move start/end nodes.
+  - Maze generation.
+  - Visual distinction between unvisited nodes, frontiers, visited nodes, and the final shortest path.
+
+### 📦 Data Structures Playground
+- **Structures:** Stack (LIFO), Queue (FIFO), Linked List, and Binary Search Tree (BST).
+- **Features:**
+  - Interactive UI to push, pop, enqueue, dequeue, append, insert, and delete nodes.
+  - Smooth micro-animations powered by Framer Motion to illustrate data flow.
+
+### 🎨 Modern UI/UX
+- **Aesthetics:** Stunning dark and light modes, glassmorphism, responsive layouts, and Tailwind v4 styling.
+- **Performance:** State management with Zustand ensures seamless UI updates without blocking the main thread or causing unnecessary re-renders.
+
+## 🛠️ Tech Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) (App Router, React 18+)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+- **Icons:** [Lucide React](https://lucide.dev/)
+
+## 🚀 Getting Started
+
+First, ensure you have Node.js installed. Then, clone the repository and install the dependencies:
+
+\`\`\`bash
+npm install
+\`\`\`
+
+Run the development server:
+
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+\`\`\`text
+/app
+  /page.tsx                  # Landing page
+  /sorting/page.tsx          # Sorting Visualizer module
+  /pathfinding/page.tsx      # Pathfinding Visualizer module
+  /data-structures/page.tsx  # Data Structures module
+  /globals.css               # Global Tailwind & Custom CSS
+/components
+  /ds                        # Data Structure visualizer components
+  Navbar.tsx                 # Global Navigation
+  Footer.tsx                 # Global Footer
+  ControlPanel.tsx           # Playback controls
+  VisualizerCanvas.tsx       # Sorting Canvas
+  GridCanvas.tsx             # Pathfinding Grid
+  CodePanel.tsx              # Syntax highlighted algorithm code
+  StatsPanel.tsx             # Live metric tracking
+/store
+  useVisualizerStore.ts      # Zustand store for Sorting
+  usePathfindingStore.ts     # Zustand store for Pathfinding
+  useDataStructuresStore.ts  # Zustand store for Data Structures
+/lib/algorithms
+  sorting.ts                 # Sorting generator functions
+  pathfinding.ts             # Pathfinding generator functions
+/types
+  index.ts                   # Shared TypeScript interfaces
+\`\`\`
 
-## Learn More
+## 📜 License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source and available under the [MIT License](LICENSE).
