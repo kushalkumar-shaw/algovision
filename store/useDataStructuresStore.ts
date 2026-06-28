@@ -149,7 +149,7 @@ export const useDataStructuresStore = create<DataStructuresStore>((set, get) => 
     insert: (val) => set((state) => {
       const id = generateId();
       const newNode: TreeNode = { id, value: val, left: null, right: null, x: 0, y: 0 };
-      const nodes = { ...state.bst.nodes };
+      const nodes: Record<string, TreeNode> = { ...state.bst.nodes };
 
       if (!state.bst.rootId) {
         newNode.x = 400; // SVG width / 2
@@ -164,7 +164,7 @@ export const useDataStructuresStore = create<DataStructuresStore>((set, get) => 
 
       while (currId) {
         parentId = currId;
-        const curr = nodes[currId];
+        const curr: TreeNode = nodes[currId];
         if (val < curr.value) {
           isLeft = true;
           currId = curr.left;
